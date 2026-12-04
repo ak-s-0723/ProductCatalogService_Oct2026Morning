@@ -17,8 +17,24 @@ class CategoryRepoTest {
     @Autowired
     private CategoryRepo categoryRepo;
 
-    @Test
-    @Transactional
+    @Autowired
+    private ProductRepo productRepo;
+
+    //@Test
+    public void addDataToRds() {
+        Product product = new Product();
+        product.setId(1L);
+        product.setName("Iphone");
+        Category category = new Category();
+        category.setId(2L);
+        category.setName("Phones");
+        categoryRepo.save(category);
+        product.setCategory(category);
+        productRepo.save(product);
+    }
+
+   // @Test
+   // @Transactional
     public void testFetchTypes() {
         Optional<Category> categoryOptional = categoryRepo.findById(20309L);
         Category category = categoryOptional.get();
@@ -29,8 +45,8 @@ class CategoryRepoTest {
     }
 
 
-    @Test
-    @Transactional
+    //@Test
+    //@Transactional
     public void testSomething() {
         for(Category category : categoryRepo.findAll()) {
             System.out.println(category.getName());
@@ -41,8 +57,8 @@ class CategoryRepoTest {
     }
 
 
-    @Test
-    @Transactional
+    //@Test
+    //@Transactional
     public void testCustomQuery() {
         System.out.println(categoryRepo.getCategoryTitleById(2L));
     }

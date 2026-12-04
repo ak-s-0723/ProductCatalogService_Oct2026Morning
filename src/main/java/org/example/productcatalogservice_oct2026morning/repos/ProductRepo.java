@@ -1,6 +1,8 @@
 package org.example.productcatalogservice_oct2026morning.repos;
 
 import org.example.productcatalogservice_oct2026morning.models.Product;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
@@ -15,5 +17,7 @@ public interface ProductRepo extends JpaRepository<Product, Long> {
     List<Product> findAll();
 
     Product save(Product product);
+
+    Page<Product> findByNameEquals(String query, Pageable pageable);
 
 }
