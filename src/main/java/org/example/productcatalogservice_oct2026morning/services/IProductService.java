@@ -14,4 +14,6 @@ public interface IProductService {
     List<Product> getAllProducts();
 
     void deleteProductById(Long id);
+
+    Product getProductBasedOnUserRole(Long productId, Long userId);
 }
